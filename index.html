@@ -63,7 +63,7 @@
     .flor--b { right: calc(50% - 150px); top: 9rem; width: 56px; height: 56px; transform: rotate(20deg); }
     .estrela { position: absolute; width: 30px; height: 30px; right: calc(50% - 115px); top: -.6rem; }
 
-    .logo { width: min(300px, 80%); margin: 1.6rem auto .5rem; }
+    .logo { width: min(300px, 80%); height: auto; margin: 1.6rem auto .5rem; }
     .sub { margin: 0; font: 400 .72rem/1.5 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--vinho); }
     .titulo { margin: 1.4rem 0 .4rem; font: 800 clamp(1.5rem, 6vw, 2.1rem)/1.08 var(--f-display); text-transform: uppercase; letter-spacing: -.01em; }
     .titulo .script { display: block; margin-top: .2rem; font: 400 1.35em/1 var(--f-script); text-transform: none; color: var(--rosa); letter-spacing: 0; }
@@ -86,8 +86,11 @@
     .links li:nth-child(3) .link::before { left: 45%; transform: rotate(-2deg); }
     .link:hover { transform: translateY(-3px) rotate(-.6deg); box-shadow: 0 16px 34px rgba(206, 48, 115, .25); background: #fff; }
     .link__num { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; font: 800 1rem/1 var(--f-display); color: var(--off); background: var(--rosa); }
-    .links li:nth-child(2) .link__num { background: var(--vinho); }
-    .links li:nth-child(3) .link__num { background: var(--rosa-claro); color: var(--grafite); }
+    .link__num { position: relative; overflow: hidden; background: transparent; }
+    .link__num img { display: block; width: 100%; height: 100%; }
+    .link__num--geralink { background: linear-gradient(135deg, #ff5a1f, #e04400) !important; }
+    .link__num--geralink svg { width: 56%; height: 56%; }
+    .link__num::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(160deg, rgba(255, 255, 255, .38), transparent 45%); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .25); pointer-events: none; }
     .link__tipo { display: block; font: 400 .66rem/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--rosa); }
     .link__nome { display: block; margin: .3rem 0 .2rem; font: 800 1.02rem/1.15 var(--f-display); text-transform: uppercase; }
     .link__desc { display: block; font-size: .9rem; line-height: 1.4; color: #5a4b4b; }
@@ -97,7 +100,7 @@
     /* chamada */
     .chamada { position: relative; margin: 2.2rem 0 0; padding: 1.6rem 1.4rem; border-radius: 22px; text-align: center; color: var(--off); background: linear-gradient(135deg, var(--rosa), var(--vinho)); box-shadow: 0 18px 40px rgba(106, 14, 7, .3); overflow: hidden; }
     .chamada::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(248, 247, 243, .22) 1px, transparent 1.3px); background-size: 7px 7px; mask-image: linear-gradient(200deg, #000, transparent 60%); -webkit-mask-image: linear-gradient(200deg, #000, transparent 60%); pointer-events: none; }
-    .chamada h2 { margin: 0 0 .4rem; font: 400 2rem/1.05 var(--f-script); }
+    .chamada h2 { margin: 0 0 .5rem; font: 800 1.35rem/1.15 var(--f-display); text-transform: uppercase; letter-spacing: -.01em; text-shadow: 2px 2px 0 var(--vinho), 4px 4px 0 rgba(42, 5, 2, .5); }
     .chamada p { margin: 0 auto 1.1rem; max-width: 24rem; font-size: .95rem; opacity: .92; }
     .botao { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.5rem; border-radius: 999px; text-decoration: none; font: 700 .78rem/1 var(--f-display); letter-spacing: .06em; text-transform: uppercase; color: var(--grafite); background: var(--amarelo); box-shadow: 0 8px 20px rgba(51, 45, 45, .25); transition: transform .3s var(--ease); }
     .botao:hover { transform: translateY(-2px) scale(1.02); }
@@ -145,7 +148,7 @@
     .links { perspective: 1000px; }
     .link { transform-style: preserve-3d; box-shadow: 0 7px 0 #d8c2b0, 0 18px 30px rgba(106, 14, 7, .18); }
     .link:hover { transform: translateY(-3px); box-shadow: 0 10px 0 #d8c2b0, 0 26px 38px rgba(206, 48, 115, .28); }
-    .link__num { transform: translateZ(30px); background-image: linear-gradient(160deg, rgba(255, 255, 255, .4), transparent 45%); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .22), 0 6px 12px rgba(106, 14, 7, .3); }
+    .link__num { transform: translateZ(30px); box-shadow: 0 5px 0 rgba(51, 45, 45, .35), 0 10px 16px rgba(106, 14, 7, .3); }
     .link > span:nth-child(2) { transform: translateZ(18px); }
     .botao { box-shadow: 0 6px 0 #c9b84a, 0 14px 24px rgba(51, 45, 45, .3); }
     .botao:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #c9b84a, 0 18px 28px rgba(51, 45, 45, .32); }
@@ -174,6 +177,33 @@
       .bloco--codigo { left: -10px; top: auto; bottom: 6%; } .bloco--link { right: -10px; top: auto; bottom: 14%; }
       .bloco--dados { right: -12px; top: 30%; }
       .bloco--design, .obj--brilho2, .obj--coracao2 { display: none; }
+    }
+
+    /* ===== notebook / computer: duas colunas ===== */
+    @media (min-width: 900px) {
+      .pagina { width: min(1080px, 100% - 18rem); min-height: 100vh; padding: 2rem 0 1.2rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; align-content: center;
+        grid-template-areas: "perfil links" "perfil chamada" "rodape rodape"; }
+      .perfil { grid-area: perfil; align-self: center; }
+      .links { grid-area: links; margin: 0; align-self: end; }
+      .chamada { grid-area: chamada; margin: 1.6rem 0 0; align-self: start; padding: 1.3rem 1.4rem; }
+      .rodape { grid-area: rodape; margin-top: 1.4rem; }
+      .polaroid { width: 150px; }
+      .logo { width: 260px; margin: 1.2rem auto .4rem; }
+      .titulo { margin-top: 1rem; }
+      .icones { margin: 1rem 0 0; }
+      .obj--coracao { left: 2.5%; top: 8%; width: 78px; }
+      .obj--flor { left: 2%; top: 60%; width: 76px; }
+      .obj--coracao2 { left: 5%; top: 86%; width: 38px; }
+      .obj--estrela { right: 2.5%; top: 7%; width: 72px; }
+      .obj--brilho { right: 3%; top: 58%; width: 58px; }
+      .obj--brilho2 { right: 6%; top: 88%; width: 32px; }
+      .bloco { width: 64px; height: 64px; border-radius: 17px; }
+      .bloco small { font-size: 1rem; bottom: -1.8rem; }
+      .bloco--codigo { left: 3%; top: 33%; }
+      .bloco--design { left: 4%; top: auto; bottom: 4%; display: none; }
+      .bloco--dados { right: 3%; top: 31%; }
+      .bloco--link { right: 3.5%; top: 76%; }
+      .palavra { font-size: clamp(6rem, 14vw, 12rem); }
     }
   </style>
   <script defer src="https://sistema.raphavanti.com.br/r.js" data-app="raphaelamarquesvanti/pagina-instagram-raphavanti"></script>
@@ -230,21 +260,21 @@
     <ul class="links">
       <li>
         <a class="link" href="https://dev.raphavanti.com.br/">
-          <span class="link__num" aria-hidden="true">01</span>
+          <span class="link__num" aria-hidden="true"><img src="assets/logos/rapha-vanti.svg" alt="" width="52" height="52"></span>
           <span><span class="link__tipo">site · portfólio</span><span class="link__nome">Rapha Vanti Dev</span><span class="link__desc">Meus sistemas reais, SaaS e como eu construo cada projeto.</span></span>
           <span class="link__seta" aria-hidden="true">↗</span>
         </a>
       </li>
       <li>
         <a class="link" href="https://www.playoflanguage.com.br/" target="_blank" rel="noopener">
-          <span class="link__num" aria-hidden="true">02</span>
+          <span class="link__num" aria-hidden="true"><img src="assets/logos/playoflanguage.svg" alt="" width="52" height="52"></span>
           <span><span class="link__tipo">site · educação</span><span class="link__nome">Play of Language</span><span class="link__desc">Jogos para treinar idiomas sozinho, com amigos ou em sala de aula.</span></span>
           <span class="link__seta" aria-hidden="true">↗</span>
         </a>
       </li>
       <li>
         <a class="link" href="https://geralink.raphavanti.com.br/" target="_blank" rel="noopener">
-          <span class="link__num" aria-hidden="true">03</span>
+          <span class="link__num link__num--geralink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span>
           <span><span class="link__tipo">sistema · ferramenta</span><span class="link__nome">Gerador de Link</span><span class="link__desc">Crie link de WhatsApp e QR Code em segundos.</span></span>
           <span class="link__seta" aria-hidden="true">↗</span>
         </a>
