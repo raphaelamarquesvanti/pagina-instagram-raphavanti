@@ -143,7 +143,17 @@
     .bloco--link { right: 12%; top: 74%; background-color: var(--amarelo); color: var(--vinho); --borda: #c9b84a; transform: rotate(-8deg); }
     .titulo { color: var(--grafite); text-shadow: 1px 1px 0 var(--rosa-claro), 2px 2px 0 var(--rosa-claro), 3px 3px 0 var(--rosa), 4px 5px 10px rgba(106, 14, 7, .25); }
     .titulo .script { text-shadow: 2px 2px 0 var(--amarelo), 4px 4px 0 rgba(106, 14, 7, .35); }
-    .polaroid { transform: perspective(700px) rotateY(-14deg) rotateX(6deg) rotate(-4deg); }
+    /* foto que gira em 360° */
+    .giro { position: relative; z-index: 2; width: 168px; perspective: 900px; transform: rotate(-4deg); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 4px; }
+    .giro:active { cursor: grabbing; }
+    .giro__cartao { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 6deg)) rotateY(var(--ry, -14deg)); }
+    .giro .polaroid { width: 100%; transform: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .giro img { -webkit-user-drag: none; pointer-events: none; }
+    .giro .polaroid--verso { position: absolute; inset: 0; display: grid; place-content: center; gap: .7rem; padding: 1rem; text-align: center; transform: rotateY(180deg);
+      background: #fff linear-gradient(160deg, rgba(217, 126, 185, .22), rgba(255, 254, 163, .35)); }
+    .polaroid--verso img { width: 100%; height: auto; aspect-ratio: auto; }
+    .polaroid--verso p { margin: 0; font: 400 1.1rem/1.2 var(--f-script); color: var(--vinho); }
+    .giro__dica { display: block; margin-top: .55rem; font: 400 .62rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--vinho); opacity: .75; }
 
     .links { perspective: 1000px; }
     .link { transform-style: preserve-3d; box-shadow: 0 7px 0 #d8c2b0, 0 18px 30px rgba(106, 14, 7, .18); }
@@ -187,7 +197,7 @@
       .links { grid-area: links; margin: 0; align-self: end; }
       .chamada { grid-area: chamada; margin: 1.6rem 0 0; align-self: start; padding: 1.3rem 1.4rem; }
       .rodape { grid-area: rodape; margin-top: 1.4rem; }
-      .polaroid { width: 150px; }
+      .giro { width: 150px; }
       .logo { width: 260px; margin: 1.2rem auto .4rem; }
       .titulo { margin-top: 1rem; }
       .icones { margin: 1rem 0 0; }
@@ -237,11 +247,20 @@
       <svg class="flor flor--b" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#d97eb9"><ellipse rx="22" ry="10" cx="24"/><ellipse rx="22" ry="10" cx="24" transform="rotate(60)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(120)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(180)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(240)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(300)"/></g><g fill="none" stroke="#6a0e07" stroke-width="2" transform="translate(3 -3) rotate(15)"><ellipse rx="22" ry="10" cx="24"/><ellipse rx="22" ry="10" cx="24" transform="rotate(60)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(120)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(180)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(240)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(300)"/></g></svg>
       <svg class="estrela" viewBox="-50 -50 100 100" aria-hidden="true"><path fill="#ce3073" d="M0-48 9-15 40-28 18 0 40 28 9 15 0 48-9 15-40 28-18 0-40-28-9-15Z"/></svg>
 
-      <figure class="polaroid">
+      <div class="giro" tabindex="0" role="img" aria-label="Foto da Raphaela Vanti. Arraste ou use as setas para girar.">
+        <div class="giro__cartao">
+          <figure class="polaroid">
         <span class="fita" aria-hidden="true"></span>
         <img src="assets/brand/polaroid-3.webp" alt="Raphaela Vanti" width="900" height="1125">
         <figcaption>oi, eu sou a Rapha ✦</figcaption>
       </figure>
+          <div class="polaroid polaroid--verso" aria-hidden="true">
+            <img src="assets/brand/logo-rosa.png" alt="" width="520" height="131">
+            <p>dados ✦ design ✦ código</p>
+          </div>
+        </div>
+      </div>
+      <span class="giro__dica" aria-hidden="true">↻ arraste para girar</span>
 
       <img class="logo" src="assets/brand/logo-rosa.png" alt="Raphaela Vanti" width="520" height="131">
       <p class="sub">desenvolvedora full stack · engenheira de dados</p>
@@ -302,6 +321,32 @@
         el.addEventListener("pointerleave", function () { el.style.transform = ""; });
       });
     }
+    (function () {
+      var giro = document.querySelector(".giro"), cartao = giro.querySelector(".giro__cartao");
+      var rx = 6, ry = -14, vx = 0, vy = 0, px = 0, py = 0, arrastando = false, raf = 0;
+      var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function aplica() { cartao.style.setProperty("--rx", rx + "deg"); cartao.style.setProperty("--ry", ry + "deg"); }
+      function inercia() {
+        if (arrastando || calmo) return;
+        vx *= .94; vy *= .94; ry += vx; rx += vy; aplica();
+        if (Math.abs(vx) + Math.abs(vy) > .05) raf = requestAnimationFrame(inercia);
+      }
+      giro.addEventListener("pointerdown", function (e) {
+        arrastando = true; px = e.clientX; py = e.clientY; vx = vy = 0; cancelAnimationFrame(raf);
+        giro.setPointerCapture(e.pointerId);
+      });
+      giro.addEventListener("pointermove", function (e) {
+        if (!arrastando) return;
+        var dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
+        vx = dx * .6; vy = -dy * .6; ry += vx; rx += vy; aplica();
+      });
+      function solta() { if (!arrastando) return; arrastando = false; raf = requestAnimationFrame(inercia); }
+      giro.addEventListener("pointerup", solta); giro.addEventListener("pointercancel", solta);
+      giro.addEventListener("keydown", function (e) {
+        var k = { ArrowLeft: [0, -15], ArrowRight: [0, 15], ArrowUp: [15, 0], ArrowDown: [-15, 0] }[e.key];
+        if (!k) return; e.preventDefault(); rx += k[0]; ry += k[1]; aplica();
+      });
+    })();
   </script>
 </body>
 </html>
